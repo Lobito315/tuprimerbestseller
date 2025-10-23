@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Primer Bestseller - La Fórmula para Crear Productos Digitales Rentables</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Colores principales */
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #ec4899;
+            --accent-color: #f59e0b;
+            --dark-bg: #1f2937;
+            --light-bg: #f9fafb;
+            --white: #ffffff;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+        }
+
+        /* Header/Navegación */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+            padding: 4rem 1rem;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin-top: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background: #f08c00;
+        }
+
+        .cta-button:active {
+            transform: translateY(-1px);
+        }
+
+        /* Sección de Beneficios */
+        .benefits {
+            padding: 4rem 1rem;
+            background: var(--light-bg);
+        }
+
+        .benefits-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .benefit-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* Sección de Contenido */
+        .content-section {
+            padding: 4rem 1rem;
+            background: var(--white);
+        }
+
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .content-text h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .content-text p {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .content-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .content-list li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        .content-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .content-image {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border-radius: 12px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 4rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Sección de Testimonios */
+        .testimonials {
+            padding: 4rem 1rem;
+            background: var(--light-bg);
+        }
+
+        .testimonials-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .testimonial-text {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .testimonial-role {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .stars {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Sección de Módulos */
+        .modules {
+            padding: 4rem 1rem;
+            background: var(--white);
+        }
+
+        .modules-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .module-card {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .module-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .module-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .module-card p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* Sección de Pricing */
+        .pricing {
+            padding: 4rem 1rem;
+            background: var(--light-bg);
+        }
+
+        .pricing-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .price-box {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--primary-color);
+        }
+
+        .price-amount {
+            font-size: 3rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        .price-description {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .price-features {
+            text-align: left;
+            margin: 2rem 0;
+            list-style: none;
+        }
+
+        .price-features li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        .price-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        /* Sección CTA Final */
+        .final-cta {
+            padding: 4rem 1rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .final-cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .final-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .final-cta p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-bg);
+            color: var(--white);
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.8;
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-image {
+                height: 300px;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .final-cta h2 {
+                font-size: 1.8rem;
+            }
+
+            .price-amount {
+                font-size: 2.5rem;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 2rem 1rem;
+                min-height: 400px;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .cta-button {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+                margin-bottom: 2rem;
+            }
+
+            .benefits {
+                padding: 2rem 1rem;
+            }
+
+            .content-section {
+                padding: 2rem 1rem;
+            }
+
+            .price-box {
+                padding: 2rem 1rem;
+            }
+
+            .final-cta {
+                padding: 2rem 1rem;
+            }
+
+            .final-cta h2 {
+                font-size: 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .footer-links {
+                gap: 1rem;
+            }
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Efecto de scroll suave */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Botón flotante WhatsApp */
+        .whatsapp-button {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #25d366;
+            color: var(--white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            z-index: 50;
+        }
+
+        .whatsapp-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 480px) {
+            .whatsapp-button {
+                bottom: 1rem;
+                right: 1rem;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">📚 Tu Primer Bestseller</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#beneficios">Beneficios</a></li>
+                    <li><a href="#contenido">Contenido</a></li>
+                    <li><a href="#precio">Precio</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content fade-in">
+            <h1>Tu Primer Bestseller</h1>
+            <p class="hero-subtitle">La Fórmula Comprobada para Crear Productos Digitales Rentables</p>
+            <p class="hero-subtitle">De Soñador a Vendedor en 21 Días</p>
+            <button class="cta-button" onclick="scrollToPrice()">Obtener Acceso Ahora</button>
+        </div>
+    </section>
+
+    <!-- Sección de Beneficios -->
+    <section class="benefits" id="beneficios">
+        <div class="benefits-container">
+            <h2 class="section-title">¿Qué Lograrás?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">💡</div>
+                    <h3>Idea Validada</h3>
+                    <p>Descubre cómo elegir una idea con potencial real de venta, sin necesidad de ser experto ni tener audiencia.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>Producto Rentable</h3>
+                    <p>Diseña tu primer producto digital en menos de 7 días con la fórmula P.A.V.O. probada en cientos de emprendedores.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">💰</div>
+                    <h3>Primeras Ventas</h3>
+                    <p>Lanza con confianza y genera tus primeros ingresos digitales aunque no tengas seguidores ni experiencia previa.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">📈</div>
+                    <h3>Escala Rápida</h3>
+                    <p>Aprende los triggers psicológicos que convierten compradores en promotores y hacen que tu producto se venda solo.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">🔧</div>
+                    <h3>Herramientas Simples</h3>
+                    <p>Accede a herramientas fáciles y gratuitas para crear tu producto sin ser técnico ni invertir dinero innecesario.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">🚀</div>
+                    <h3>Comunidad Exclusiva</h3>
+                    <p>Únete a una comunidad de emprendedores digitales que están creando y vendiendo sus primeros productos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contenido -->
+    <section class="content-section" id="contenido">
+        <div class="content-container">
+            <div class="content-grid">
+                <div>
+                    <h2>Contenido Completo y Práctico</h2>
+                    <p>Este no es un libro teórico. Es una guía de acción paso a paso que te llevará de la idea al primer ingreso digital en solo 21 días.</p>
+                    
+                    <h3 style="color: var(--primary-color); margin-top: 2rem; margin-bottom: 1rem;">Incluye:</h3>
+                    <ul class="content-list">
+                        <li>8 capítulos prácticos y directos al punto</li>
+                        <li>Plantillas editables listas para usar</li>
+                        <li>Ejercicios de validación express (sin gastar dinero)</li>
+                        <li>Fórmula P.A.V.O. para empaquetar tu conocimiento</li>
+                        <li>Calendario de ejecución en 21 días</li>
+                        <li>Ejemplos reales de productos que funcionan</li>
+                        <li>Checklist de lanzamiento completo</li>
+                        <li>Acceso a comunidad exclusiva de emprendedores</li>
+                    </ul>
+                </div>
+                <div class="content-image">
+                    📖
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Módulos -->
+    <section class="modules">
+        <div class="modules-container">
+            <h2 class="section-title">Los 8 Capítulos</h2>
+            <div class="modules-grid">
+                <div class="module-card fade-in">
+                    <div class="module-number">01</div>
+                    <h3>El Mito del Genio Digital</h3>
+                    <p>Descubre por qué no necesitas ser influencer ni experto para crear un producto digital rentable.</p>
+                </div>
+                <div class="module-card fade-in">
+                    <div class="module-number">02</div>
+                    <h3>Tu Idea Bestseller</h3>
+                    <p>Encuentra la idea perfecta usando la Fórmula 3V: Valor, Validación y Ventaja.</p>
+                </div>
+                <div class="module-card fade-in">
+                    <div class="module-number">03</div>
+                    <h3>Conoce a Tu Cliente</h3>
+                    <p>Crea un perfil emocional real de tu cliente ideal y convierte su voz en copy que vende.</p>
+                </div>
+                <div class="module-card fade-in">
+                    <div class="module-number">04</div>
+                    <h3>Oferta Irresistible</h3>
+                    <p>Diseña tu producto con la fórmula P.A.V.O. en solo 30 minutos.</p>
+                </div>
+                <div class="module-card fade-in">
+                    <div class="module-number">05</div>
+                    <h3>Valida Antes de Lanzar</h3>
+                    <p>Aprende estrategias express para validar tu producto en 48 horas sin invertir dinero.</p>
+                </div>
+                <div class="module-card fade-in">
+                    <div class="module-number">06</div>
+                    <h3>Herramientas Fáciles</h3>
+                    <p>Plataformas recomendadas y checklist del producto mínimo viable.</p>
+                </div>
+                <div class="module-card fade-in">
+                    <div class="module-number">07</div>
+                    <h3>Lanza con Confianza</h3>
+                    <p>Psicología del primer lanzamiento y cómo escribir una oferta irresistible en 3 frases.</p>
+                </div>
+                <div class="module-card fade-in">
+                    <div class="module-number">08</div>
+                    <h3>Venta Automática</h3>
+                    <p>Triggers STEPPS para que tu producto se venda solo y convierte compradores en promotores.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Testimonios -->
+    <section class="testimonials">
+        <div class="testimonials-container">
+            <h2 class="section-title">Lo Que Dicen Nuestros Usuarios</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Lucía lanzó su primer mini-curso en 3 meses sin página web ni anuncios. Vendió a 37 personas en su primer mes. Esto realmente funciona."</p>
+                    <p class="testimonial-author">Lucía García</p>
+                    <p class="testimonial-role">Profesora de Inglés</p>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Jorge era operador de almacén. Grabó 5 videos con su celular y cerró 43 ventas a $15 en 10 días. Sin audiencia, sin marca personal."</p>
+                    <p class="testimonial-author">Jorge Martínez</p>
+                    <p class="testimonial-role">Emprendedor Digital</p>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"La fórmula P.A.V.O. cambió mi forma de pensar sobre mis productos. Ahora sé exactamente qué vender y cómo empaquetarlo."</p>
+                    <p class="testimonial-author">Melina Rodríguez</p>
+                    <p class="testimonial-role">Diseñadora Freelance</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Pricing -->
+    <section class="pricing" id="precio">
+        <div class="pricing-container">
+            <h2 class="section-title">Invierte en Tu Futuro Digital</h2>
+            <div class="price-box">
+                <h3 style="color: var(--text-dark); font-size: 1.5rem; margin-bottom: 1rem;">Acceso Completo a Tu Primer Bestseller</h3>
+                <div class="price-amount">$7</div>
+                <p class="price-description">Pago único - Acceso de por vida</p>
+                
+                <ul class="price-features">
+                    <li>8 Capítulos completos en PDF</li>
+                    <li>Plantillas editables (Notion, Excel, Canva)</li>
+                    <li>Calendario de ejecución en 21 días</li>
+                    <li>Ejercicios prácticos y validación express</li>
+                    <li>Ejemplos reales de productos rentables</li>
+                    <li>Checklist de lanzamiento</li>
+                    <li>Acceso a comunidad exclusiva</li>
+                    <li>Actualizaciones futuras incluidas</li>
+                </ul>
+
+                <button class="cta-button" onclick="redirectToPayment()" style="width: 100%; margin-top: 2rem;">
+                    Comprar Ahora - $7
+                </button>
+
+                <p style="color: var(--text-light); margin-top: 1.5rem; font-size: 0.9rem;">
+                    Garantía de satisfacción: Si no te gusta en 7 días, te devolvemos tu dinero.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección CTA Final -->
+    <section class="final-cta" id="contacto">
+        <div class="final-cta-container">
+            <h2>¿Listo para Escribir Tu Propio Bestseller?</h2>
+            <p>No esperes más. Tienes todo lo que necesitas para comenzar hoy mismo.</p>
+            <button class="cta-button" onclick="redirectToPayment()">Obtener Acceso Ahora - $7</button>
+            <p style="margin-top: 2rem; opacity: 0.9; font-size: 0.95rem;">
+                Acceso de por vida | Pago único | Garantía de 7 días
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#beneficios">Beneficios</a>
+                <a href="#contenido">Contenido</a>
+                <a href="#precio">Precio</a>
+                <a href="mailto:contacto@tuprimer bestseller.com">Contacto</a>
+            </div>
+            <p class="footer-text">© 2024 Tu Primer Bestseller. Todos los derechos reservados.</p>
+            <p class="footer-text">Crea productos digitales rentables con la fórmula que funciona.</p>
+        </div>
+    </footer>
+
+    <!-- Botón WhatsApp flotante -->
+    <a href="https://wa.me/?text=Hola%20me%20interesa%20Tu%20Primer%20Bestseller" class="whatsapp-button" title="Contactar por WhatsApp">
+        💬
+    </a>
+
+
+
+    <script>
+        // Función para redirigir al pago
+        function redirectToPayment() {
+            window.location.href = 'https://pay.hotmart.com/J102548346X';
+        }
+
+        // Función para scroll suave al precio
+        function scrollToPrice() {
+            document.getElementById('precio').scrollIntoView({ behavior: 'smooth' });
+        }
+
+
+
+        // Animación de elementos al scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observar todos los elementos con clase fade-in
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll para navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Efecto de scroll en header
+        let lastScrollTop = 0;
+        const header = document.querySelector('header');
+
+        window.addEventListener('scroll', function() {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > 100) {
+                header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.15)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+            
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        });
+
+        // Rastreo de eventos (Analytics)
+        function trackEvent(eventName, eventData) {
+            console.log('Event:', eventName, eventData);
+            // Aquí puedes integrar Google Analytics u otro servicio
+        }
+
+        // Rastrear clicks en botones CTA
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('click', function() {
+                trackEvent('CTA_Click', {
+                    buttonText: this.textContent,
+                    timestamp: new Date()
+                });
+            });
+        });
+
+        // Rastrear scroll a secciones
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function() {
+                const target = this.getAttribute('href');
+                trackEvent('Navigation_Click', {
+                    target: target,
+                    timestamp: new Date()
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
